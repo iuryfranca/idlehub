@@ -29,7 +29,7 @@ const T = {
     zones: ['Bosque Sombrío', 'Pantano de Niebla', 'Ruinas de Ámbar', 'Picos Helados', 'Mina Profunda'], foes: ['Slime Ancestral', 'Lobo de Niebla', 'Gólem de Ámbar', 'Wyrm Gélido', 'Gusano de Cristal'],
     floor: 'piso', hp: '% de vida · ataque automático', hero: 'Héroe', level: 'Nivel', dps: 'Daño/s', kills: 'Bajas', gold: ['1,24 M', '860 K', '792 K', '41 K', '9,6 K', '318 K'] }
 }[LANG];
-const ELECTRON = path.join(APP, 'node_modules', 'electron', 'dist', 'electron.exe');
+const ELECTRON = require('electron'); // caminho do binario do Electron em qualquer sistema
 fs.mkdirSync(OUT, { recursive: true });
 
 const games = [

@@ -14,7 +14,7 @@
   const STRINGS = {
     'pt-BR': {
       games: 'Jogos', addGame: 'Adicionar jogo', accounts: 'Contas', accountsOf: 'Contas · {game}', newAccount: 'Nova conta',
-      theme: 'Tema', language: 'Idioma', sidebarAria: 'Jogos e contas',
+      theme: 'Tema', language: 'Idioma', prefs: 'Preferências', sidebarAria: 'Jogos e contas',
       toggleDrawer: 'Mostrar/ocultar lateral (Ctrl+B)', noGame: 'Nenhum jogo', layout: 'Layout',
       grid: 'Grade', gridHint: 'Grade: todas as contas do mesmo tamanho',
       featured: 'Destaque', featuredHint: 'Destaque: uma conta grande e as outras ao lado',
@@ -143,7 +143,7 @@
     },
     en: {
       games: 'Games', addGame: 'Add game', accounts: 'Accounts', accountsOf: 'Accounts · {game}', newAccount: 'New account',
-      theme: 'Theme', language: 'Language', sidebarAria: 'Games and accounts',
+      theme: 'Theme', language: 'Language', prefs: 'Preferences', sidebarAria: 'Games and accounts',
       toggleDrawer: 'Show/hide sidebar (Ctrl+B)', noGame: 'No game', layout: 'Layout',
       grid: 'Grid', gridHint: 'Grid: every account the same size',
       featured: 'Spotlight', featuredHint: 'Spotlight: one large account, the others beside it',
@@ -272,7 +272,7 @@
     },
     es: {
       games: 'Juegos', addGame: 'Añadir juego', accounts: 'Cuentas', accountsOf: 'Cuentas · {game}', newAccount: 'Nueva cuenta',
-      theme: 'Tema', language: 'Idioma', sidebarAria: 'Juegos y cuentas',
+      theme: 'Tema', language: 'Idioma', prefs: 'Preferencias', sidebarAria: 'Juegos y cuentas',
       toggleDrawer: 'Mostrar/ocultar barra lateral (Ctrl+B)', noGame: 'Ningún juego', layout: 'Diseño',
       grid: 'Cuadrícula', gridHint: 'Cuadrícula: todas las cuentas del mismo tamaño',
       featured: 'Destacado', featuredHint: 'Destacado: una cuenta grande y las demás al lado',

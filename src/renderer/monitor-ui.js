@@ -97,7 +97,7 @@
     ];
     const card = {};
     for (const def of CARD_DEFS) {
-      const box = el('article', 'mon-card');
+      const box = el('article', 'mon-card'); box.dataset.card = def.id;
       const top = el('div', 'mon-card-top');
       const label = el('span', 'mon-card-label');
       top.append(HubIcon(def.icon), label);

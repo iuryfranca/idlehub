@@ -14,6 +14,7 @@
     "atalho": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/criar-atalho.ps1",
     "dist": "electron-builder --win nsis --publish never",
     "dist:store": "electron-builder --win appx --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
     "store-logos": "electron scripts/build-store-logos.js"
   },
   "license": "MIT",
@@ -69,6 +70,24 @@
       "license": "LICENSE",
       "artifactName": "IdleHub-Setup-${version}.exe",
       "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "artifactName": "IdleHub-${version}-${arch}.dmg"
     },
     "publish": null,
     "appx": {

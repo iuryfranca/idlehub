@@ -18,6 +18,11 @@
   let S = boot.state;
   const catalog = boot.catalog;
   $('version').textContent = 'v' + boot.version;
+  // Plataforma no <html>: o CSS esconde o que so existe no Windows e ajusta detalhes do mac.
+  const IS_MAC = boot.platform === 'darwin';
+  document.documentElement.dataset.platform = boot.platform;
+  // Dicas de atalho: os textos usam as teclas do Windows; no mac viram as teclas do menu (ver main.js).
+  const keys = (s) => (IS_MAC ? s.replace('Ctrl+M', '⇧⌘M').replace('F11', '⌃⌘F').replace(/Ctrl[+ ]/g, '⌘') : s);
 
   const views = new Map(); // accountId -> { el, head, frame, wv, url, ready, status }
   let focusId = null;
@@ -359,7 +364,12 @@
       items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]?.focus();
     }
   }, true);
-  window.addEventListener('blur', closeMenu);
+  // clique dentro de um jogo (webview) nao chega ao documento: a janela perde o foco e os menus fecham
+  window.addEventListener('blur', () => {
+    closeMenu();
+    // so fecha o painel de preferencias se o foco foi para um jogo, nao para o seletor de idioma dentro dele
+    if (!$('prefsPop').contains(document.activeElement)) $('prefsPop').hidePopover();
+  });
   $('drawer').addEventListener('scroll', closeMenu);
 
   function renderGames() {
@@ -539,7 +549,7 @@
     document.documentElement.lang = S.prefs.lang;
     // textos fixos do index.html
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
-    document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.title = t(n.dataset.i18nTitle); });
+    document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.title = keys(t(n.dataset.i18nTitle)); });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((n) => { n.placeholder = t(n.dataset.i18nPlaceholder); });
     splitter.title = t('dragToResize');
@@ -887,6 +897,7 @@
   for (const [id, name] of Object.entries(icons)) $(id).replaceChildren(HubIcon(name));
   document.querySelector('#addGame .fab-icon').replaceWith(HubIcon('plus'));
   $('navMonitorIcon').replaceWith(HubIcon('chart'));
+  $('prefsIcon').appendChild(HubIcon('gear'));
   $('hubAddressIcon').replaceWith(HubIcon('search'));
   $('hubClose').replaceChildren(HubIcon('close'));
   $('hubClose').addEventListener('click', () => $('hubDialog').close());
