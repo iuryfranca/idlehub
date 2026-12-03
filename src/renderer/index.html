@@ -19,7 +19,7 @@
         <span class="brand-name">IdleHub</span>
       </div>
 
-      <button class="fab state" id="addGame" type="button"><span class="fab-icon"></span><span class="label" data-i18n="addGame"></span></button>
+      <button class="fab state" id="addGame" type="button" data-i18n-title="addGame"><span class="fab-icon"></span><span class="label" data-i18n="addGame"></span></button>
 
       <nav class="dest-list">
         <button class="nav-item state" id="navMonitor" type="button" data-i18n-title="monitorSubtitle"><span class="nav-indicator"><span class="nav-icon" id="navMonitorIcon"></span></span><span class="label" data-i18n="monitor"></span></button>
@@ -39,21 +39,26 @@
         <button class="tonal-btn state" id="addAccount" type="button"><span class="btn-icon"></span><span id="addAccountLabel"></span></button>
       </div>
 
+      <!-- Perfil: idioma, aparencia e tema num painel so, aberto pelo botao do rodape da lateral. -->
       <div class="drawer-foot">
-        <label class="foot-group lang select-field">
-          <span class="foot-label" data-i18n="language"></span>
-          <select id="language"></select>
-        </label>
-        <div class="foot-group">
-          <span class="foot-label" data-i18n="appearance"></span>
-          <div class="seg seg-mode" id="modes" role="radiogroup" data-i18n-aria="appearance"></div>
-        </div>
-        <div class="foot-row">
-          <div class="themes" id="themes" role="radiogroup" data-i18n-aria="theme"></div>
-          <span class="version" id="version"></span>
-        </div>
+        <button class="nav-item prefs-btn state" id="prefsBtn" type="button" popovertarget="prefsPop" data-i18n-title="prefs"><span class="nav-indicator"><span class="tile prefs-tile" id="prefsIcon"></span></span><span class="label" data-i18n="prefs"></span><span class="count version" id="version"></span></button>
       </div>
     </aside>
+
+    <div class="prefs-pop" id="prefsPop" popover data-i18n-aria="prefs">
+      <label class="foot-group select-field">
+        <span class="foot-label" data-i18n="language"></span>
+        <select id="language"></select>
+      </label>
+      <div class="foot-group">
+        <span class="foot-label" data-i18n="appearance"></span>
+        <div class="seg seg-mode" id="modes" role="radiogroup" data-i18n-aria="appearance"></div>
+      </div>
+      <div class="foot-group">
+        <span class="foot-label" data-i18n="theme"></span>
+        <div class="themes" id="themes" role="radiogroup" data-i18n-aria="theme"></div>
+      </div>
+    </div>
 
     <main class="main">
       <header class="bar" id="bar">

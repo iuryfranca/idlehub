@@ -3,16 +3,14 @@
    ===================================================================== */
 
 /* lateral: botao "Novo espaco misto" (estilo de item de navegacao, discreto) */
-.mix-new {
-  display: flex; align-items: center; gap: var(--space-3); width: 100%; height: 48px; padding: 0 var(--space-6) 0 var(--space-4);
-  border: 1px dashed var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-full); background: transparent;
+.mix-new, .accounts #addAccount {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; height: 48px; margin: 0; padding: 0 var(--space-6) 0 var(--space-4);
+  border: 0; border-radius: var(--radius-btn); background: transparent;
   color: var(--md-sys-color-primary); text-align: left;
   font: var(--md-sys-typescale-label-large); letter-spacing: var(--md-sys-typescale-label-large-tracking);
 }
-.mix-new .ico { width: 20px; height: 20px; margin-inline: 4px; }
+.mix-new .ico, .accounts #addAccount .ico { width: 20px; height: 20px; margin-inline: 4px; }
 .mix-new .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.drawer-closed .mix-new { width: 56px; height: 32px; padding: 0; justify-content: center; margin: var(--space-2) auto 0; }
-.drawer-closed .mix-new .label { display: none; }
 
 /* icone do espaco: mosaico 2x2 com os icones dos jogos */
 .tile.mix-tile {

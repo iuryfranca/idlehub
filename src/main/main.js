@@ -14,6 +14,7 @@ const { fetchIcon } = require('./favicon');
 const IS_DEV = !app.isPackaged;
 const RENDERER = path.resolve(__dirname, '..', 'renderer');
 const PRELOAD = path.resolve(__dirname, '..', 'preload.js');
+const IS_MAC = process.platform === 'darwin';
 const ICON = path.resolve(__dirname, '..', '..', 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 
 // Em desenvolvimento, permite apontar os dados para outra pasta (testes automaticos).
@@ -67,10 +68,12 @@ function expose(channel, handler) {
   });
 }
 
-expose('state:load', () => ({ state: store.state, catalog, version: app.getVersion() }));
+expose('state:load', () => ({ state: store.state, catalog, version: app.getVersion(), platform: process.platform }));
 expose('state:save', (next) => {
+  const before = store.state.prefs.lang;
   const saved = store.save(next);
   setPanelLanguage(saved.prefs.lang);
+  if (IS_MAC && saved.prefs.lang !== before) installShortcuts(saved.prefs.lang);
   applyMode(saved.prefs.mode);
   return saved;
 });
@@ -108,26 +111,37 @@ expose('window:fullscreen', () => {
 expose('open:external', (url) => openOutside(url));
 
 // ---------- atalhos ----------
-// Menu oculto: os aceleradores funcionam mesmo com o foco dentro de um jogo.
-function installShortcuts() {
-  const shortcut = (accelerator, action) => ({ label: action, accelerator, click: () => toRenderer('hotkey', action) });
-  const focusKeys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => shortcut(`CmdOrCtrl+${n}`, `focus-${n}`));
+// Windows: menu oculto; os aceleradores funcionam mesmo com o foco dentro de um jogo.
+// macOS: a barra de menus e sempre visivel, entao os itens ganham nomes traduzidos e o menu do app (Sair, Ocultar).
+// No mac, Cmd+M e "Minimizar" e F11 e "Mostrar mesa", por isso som e tela cheia usam outras teclas.
+const MENU_TEXT = {
+  'pt-BR': { menu: 'Atalhos', edit: 'Editar', fullscreen: 'Tela cheia', drawer: 'Mostrar/ocultar lateral', mute: 'Som geral', 'zoom-in': 'Aumentar zoom', 'zoom-out': 'Diminuir zoom', 'zoom-reset': 'Zoom 100%', layout: 'Trocar layout', focus: 'Focar conta' },
+  en: { menu: 'Shortcuts', edit: 'Edit', fullscreen: 'Full screen', drawer: 'Show/hide sidebar', mute: 'All sound', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out', 'zoom-reset': 'Zoom 100%', layout: 'Switch layout', focus: 'Focus account' },
+  es: { menu: 'Atajos', edit: 'Editar', fullscreen: 'Pantalla completa', drawer: 'Mostrar/ocultar barra lateral', mute: 'Sonido general', 'zoom-in': 'Aumentar zoom', 'zoom-out': 'Reducir zoom', 'zoom-reset': 'Zoom 100%', layout: 'Cambiar diseño', focus: 'Enfocar cuenta' }
+};
+function installShortcuts(lang) {
+  const text = MENU_TEXT[lang] || MENU_TEXT.en;
+  const shortcut = (accelerator, action, label = text[action], extra = {}) => ({ label, accelerator, click: () => toRenderer('hotkey', action), ...extra });
+  const focusKeys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => shortcut(`CmdOrCtrl+${n}`, `focus-${n}`, `${text.focus} ${n}`));
   const shortcuts = [
-    shortcut('F11', 'fullscreen'),
+    shortcut(IS_MAC ? 'Ctrl+Cmd+F' : 'F11', 'fullscreen'),
     shortcut('CmdOrCtrl+B', 'drawer'),
-    shortcut('CmdOrCtrl+M', 'mute'),
+    shortcut(IS_MAC ? 'Cmd+Shift+M' : 'CmdOrCtrl+M', 'mute'),
     shortcut('CmdOrCtrl+=', 'zoom-in'),
-    shortcut('CmdOrCtrl+Plus', 'zoom-in'),
+    shortcut('CmdOrCtrl+Plus', 'zoom-in', text['zoom-in'], { visible: !IS_MAC }),
     shortcut('CmdOrCtrl+-', 'zoom-out'),
     shortcut('CmdOrCtrl+0', 'zoom-reset'),
     shortcut('CmdOrCtrl+Shift+L', 'layout'),
+    { type: 'separator' },
     ...focusKeys
   ];
   if (IS_DEV) shortcuts.push({ role: 'toggleDevTools', accelerator: 'CmdOrCtrl+Shift+I' });
   const editing = ['undo', 'redo', 'cut', 'copy', 'paste', 'selectAll'].map((role) => ({ role }));
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { label: 'Atalhos', submenu: shortcuts },
-    { label: 'Editar', submenu: editing }
+    ...(IS_MAC ? [{ role: 'appMenu' }] : []),
+    { label: text.edit, submenu: editing },
+    { label: text.menu, submenu: shortcuts },
+    ...(IS_MAC ? [{ role: 'windowMenu' }] : [])
   ]));
 }
 
@@ -145,8 +159,8 @@ function openMainWindow() {
     minWidth: 900,
     minHeight: 560,
     show: false,
-    // cor de fundo antes da interface carregar (surface do M3), para nao piscar no modo errado
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#131412' : '#fcf9f5',
+    // cor de fundo antes da interface carregar (surface-container do M3), para nao piscar no modo errado
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1f201e' : '#f0edea',
     autoHideMenuBar: true,
     webPreferences: {
       preload: PRELOAD,
@@ -219,7 +233,7 @@ app.whenReady().then(() => {
   setPanelLanguage(store.state.prefs.lang);
   applyMode(store.state.prefs.mode);
   monitor = createMonitor({ store, send: (sample) => toRenderer('monitor:sample', sample), uiContents: () => (mainWindow && !mainWindow.isDestroyed() ? mainWindow.webContents : null) });
-  installShortcuts();
+  installShortcuts(store.state.prefs.lang);
   openMainWindow();
 });
 

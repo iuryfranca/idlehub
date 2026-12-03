@@ -53,6 +53,12 @@ Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informa
 preferir conferir antes, compare o SHA-256 do arquivo (`Get-FileHash .\IdleHub-Setup-<versão>.exe`) com o que está
 na página do Release, ou rode pelo código-fonte, abaixo.
 
+**macOS (Apple Silicon e Intel):** gere o `.dmg` com `npm run dist:mac` (sai em `dist/`, um por arquitetura).
+O app **não tem assinatura da Apple** (só assinatura ad-hoc), então na primeira abertura o macOS bloqueia: abra
+**Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir assim mesmo**. No mac, o Monitor mostra CPU e
+memória (GPU, disco, rede e a lista de processos vêm de contadores do Windows e ficam ocultos). Atalhos: ⌘ no lugar
+de Ctrl, som geral em ⇧⌘M e tela cheia em ⌃⌘F. Dados em `~/Library/Application Support/IdleHub`.
+
 **Pelo código-fonte:** requer [Node.js](https://nodejs.org/) 24 ou mais recente.
 
 ```powershell
