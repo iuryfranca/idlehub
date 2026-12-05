@@ -1,8 +1,8 @@
 import { animate, motion, useInView } from 'motion/react';
-import { ArrowRight, Check, Copy, Download, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, Check, Command, Copy, Download, ShieldCheck, Terminal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
-import { CLONE, DOWNLOAD, ISSUES, RELEASES, REPO, base } from '../links';
+import { CLONE, DOWNLOAD, ISSUES, MAC_AUTHOR, MAC_GUIDE, MAC_PR, RELEASES, REPO, base } from '../links';
 import { StoreBadge } from './StoreBadge';
 import { Card, Github, Mark, ReplayScope, Reveal, SectionHead, WindowsGlyph, useReplayTick } from './ui';
 
@@ -118,6 +118,18 @@ function DownloadBody() {
           </Card>
         </Reveal>
         <Reveal className="md:col-span-2" delay={0.12}>
+          <Card className="h-full">
+            <span className="grid size-10 place-items-center rounded-2xl bg-secondary-container text-on-secondary-container"><Command className="size-5" /></span>
+            <h3 className="mt-4 text-xl font-semibold text-on-surface">{t('dlMacTitle')}</h3>
+            <p className="mt-1 text-on-surface-variant">{t('dlMacText')}</p>
+            <p className="mt-2 text-sm text-on-surface-variant opacity-80">{t('dlMacNote')}</p>
+            <a href={MAC_GUIDE} className="mt-4 inline-flex items-center gap-2 text-primary">{t('dlMacBtn')} <ArrowRight className="size-4" /></a>
+            <p className="mt-4 text-xs text-on-surface-variant">
+              {t('dlMacCredit')} <a href={MAC_AUTHOR.url} className="font-medium text-on-surface underline-offset-2 hover:underline">@{MAC_AUTHOR.name}</a> · <a href={MAC_PR} className="underline-offset-2 hover:underline">{t('dlMacPr')} #1</a>
+            </p>
+          </Card>
+        </Reveal>
+        <Reveal className="md:col-span-5" delay={0.18}>
           <Card className="h-full">
             <span className="grid size-10 place-items-center rounded-2xl bg-secondary-container text-on-secondary-container"><Terminal className="size-5" /></span>
             <h3 className="mt-4 text-xl font-semibold text-on-surface">{t('dlSrcTitle')}</h3>

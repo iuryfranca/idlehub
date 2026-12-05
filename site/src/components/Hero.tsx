@@ -1,8 +1,8 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowRight, Layers, Moon, Cpu } from 'lucide-react';
+import { ArrowRight, Command, Layers, Moon, Cpu } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
-import { RELEASES, REPO } from '../links';
+import { MAC_PR, REPO } from '../links';
 import { AppMock } from './AppMock';
 import { PixelSky } from './PixelSky';
 import { StoreBadge } from './StoreBadge';
@@ -78,7 +78,7 @@ export function Hero() {
 
       <div aria-hidden className="absolute left-1/2 top-24 h-[560px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-surface/70 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4 text-center">
-        <motion.a href={RELEASES} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
+        <motion.a href={MAC_PR} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
           className="state group inline-flex items-center gap-2 rounded-full border border-outline-variant/70 bg-s1/70 py-1 pl-1.5 pr-3 text-sm text-on-surface-variant backdrop-blur">
           <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-on-primary">MIT</span>
           {t('heroChip')}
@@ -104,7 +104,7 @@ export function Hero() {
             <Github className="size-4" /> {t('ctaCode')}
           </a>
         </motion.div>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-5 flex items-center justify-center gap-2 font-mono text-xs tracking-wide text-on-surface-variant"><WindowsGlyph className="size-3.5 shrink-0" />{t('heroMeta')}</motion.p>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-5 flex items-center justify-center gap-2 font-mono text-xs tracking-wide text-on-surface-variant"><WindowsGlyph className="size-3.5 shrink-0" /><Command className="size-3.5 shrink-0" aria-hidden />{t('heroMeta')}</motion.p>
       </div>
 
       <div className="relative mx-auto mt-16 max-w-[1360px] px-4 [perspective:1800px] lg:px-10">

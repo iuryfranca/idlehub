@@ -270,30 +270,54 @@ function HubDemo() {
 }
 
 /* ---------- Atalhos: acendem ao apertar ---------- */
-const KEYS = [
-  { combo: ['Ctrl', 'B'], test: (e: KeyboardEvent) => e.ctrlKey && e.key.toLowerCase() === 'b', label: 'keyDrawer' },
-  { combo: ['Ctrl', 'M'], test: (e: KeyboardEvent) => e.ctrlKey && e.key.toLowerCase() === 'm', label: 'keyMute' },
-  { combo: ['F11'], test: (e: KeyboardEvent) => e.key === 'F11', label: 'keyFull' },
-  { combo: ['Ctrl', '1…9'], test: (e: KeyboardEvent) => e.ctrlKey && /^[1-9]$/.test(e.key), label: 'keyFocus' }
-] as const;
+// Mesmas teclas do app (src/main/main.js). No mac: Cmd no lugar de Ctrl, som em Shift+Cmd+M (Cmd+M e Minimizar)
+// e tela cheia em Ctrl+Cmd+F (F11 e "Mostrar mesa").
+const key = (e: KeyboardEvent, k: string) => e.key.toLowerCase() === k;
+const KEYS = {
+  win: [
+    { combo: ['Ctrl', 'B'], test: (e: KeyboardEvent) => e.ctrlKey && key(e, 'b'), label: 'keyDrawer' },
+    { combo: ['Ctrl', 'M'], test: (e: KeyboardEvent) => e.ctrlKey && key(e, 'm'), label: 'keyMute' },
+    { combo: ['F11'], test: (e: KeyboardEvent) => e.key === 'F11', label: 'keyFull' },
+    { combo: ['Ctrl', '1…9'], test: (e: KeyboardEvent) => e.ctrlKey && /^[1-9]$/.test(e.key), label: 'keyFocus' }
+  ],
+  mac: [
+    { combo: ['⌘', 'B'], test: (e: KeyboardEvent) => e.metaKey && key(e, 'b'), label: 'keyDrawer' },
+    { combo: ['⇧', '⌘', 'M'], test: (e: KeyboardEvent) => e.metaKey && e.shiftKey && key(e, 'm'), label: 'keyMute' },
+    { combo: ['⌃', '⌘', 'F'], test: (e: KeyboardEvent) => e.metaKey && e.ctrlKey && key(e, 'f'), label: 'keyFull' },
+    { combo: ['⌘', '1…9'], test: (e: KeyboardEvent) => e.metaKey && /^[1-9]$/.test(e.key), label: 'keyFocus' }
+  ]
+} as const;
+type Os = keyof typeof KEYS;
+const visitorOs = (): Os => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win');
 
 function KeysDemo() {
   const { t } = useI18n();
+  const [os, setOs] = useState<Os>(visitorOs);
   const [lit, setLit] = useState<number | null>(null);
+  const keys = KEYS[os];
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const on = (e: KeyboardEvent) => {
-      const i = KEYS.findIndex((k) => k.test(e));
+      const i = keys.findIndex((k) => k.test(e));
       if (i < 0) return;
-      if (i !== 2) e.preventDefault(); // F11 continua funcionando no navegador
+      if (i !== 2) e.preventDefault(); // a tela cheia continua funcionando no navegador
       setLit(i); clearTimeout(timer); timer = setTimeout(() => setLit(null), 700);
     };
     window.addEventListener('keydown', on);
     return () => { window.removeEventListener('keydown', on); clearTimeout(timer); };
-  }, []);
+  }, [keys]);
   return (
+    <div>
+    <div role="radiogroup" aria-label={t('keysTitle')} className="mb-3 inline-flex rounded-full border border-outline-variant/70 bg-s2 p-0.5 text-xs">
+      {(['win', 'mac'] as const).map((o) => (
+        <button key={o} role="radio" aria-checked={os === o} onClick={() => { setOs(o); setLit(null); }}
+          className={`rounded-full px-3 py-1 transition-colors ${os === o ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface-variant hover:text-on-surface'}`}>
+          {t(o === 'win' ? 'keysWin' : 'keysMac')}
+        </button>
+      ))}
+    </div>
     <div className="grid grid-cols-2 gap-2">
-      {KEYS.map((k, i) => (
+      {keys.map((k, i) => (
         <motion.button key={i} onClick={() => { setLit(i); setTimeout(() => setLit(null), 600); }}
           animate={lit === i ? { scale: [1, 0.94, 1.03, 1] } : {}}
           className={`flex flex-col items-start gap-2 rounded-2xl border p-3 text-left transition-colors ${lit === i ? 'border-primary bg-primary-container text-on-primary-container' : 'border-outline-variant/70 bg-s2 text-on-surface'}`}>
@@ -303,6 +327,7 @@ function KeysDemo() {
           <span className="text-xs opacity-80">{t(k.label)}</span>
         </motion.button>
       ))}
+    </div>
     </div>
   );
 }
